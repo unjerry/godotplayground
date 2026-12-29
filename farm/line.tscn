@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="MeshLibrary" path="res://farm/works.tres" id="1_t0ouy"]
+[ext_resource type="MeshLibrary" uid="uid://ckcmh4njkxgt4" path="res://farm/works.tres" id="1_t0ouy"]
 
 [node name="FactoryGrid" type="GridMap" unique_id=64607729]
 transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, -3.25, 0.16, -5.47)

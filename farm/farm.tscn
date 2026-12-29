@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bug2683hedtjw"]
 
-[ext_resource type="Script" path="res://farm/farm.gd" id="1_game"]
-[ext_resource type="Script" path="res://farm/valley.gd" id="2_valley"]
-[ext_resource type="Script" path="res://farm/field.gd" id="3_fields"]
+[ext_resource type="Script" uid="uid://c0cgxlyjdntfc" path="res://farm/farm.gd" id="1_game"]
+[ext_resource type="Script" uid="uid://bt7ioxa6kug8r" path="res://farm/valley.gd" id="2_valley"]
+[ext_resource type="Script" uid="uid://cq4vgwogieggx" path="res://farm/field.gd" id="3_fields"]
 [ext_resource type="PackedScene" path="res://farm/line.tscn" id="4_mill"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyColor"]
@@ -19,7 +19,6 @@ ambient_light_source = 2
 ambient_light_color = Color(0.87, 0.92, 1, 1)
 ambient_light_energy = 0.39
 reflected_light_source = 1
-tonemap_mode = 0
 fog_enabled = true
 fog_light_color = Color(0.63, 0.83, 0.9, 1)
 fog_density = 0.0007
@@ -28,48 +27,46 @@ fog_density = 0.0007
 radius = 0.28
 height = 1.76
 
-[node name="WindmillValley" type="Node3D"]
+[node name="WindmillValley" type="Node3D" unique_id=359748218]
 script = ExtResource("1_game")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1483908582]
 environment = SubResource("Sunny")
 
-[node name="Sun" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-53, -49, 0)
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=2003744224]
+transform = Transform3D(0.656059, 0.60273784, -0.45419556, 0, 0.60181504, 0.79863554, 0.75470954, -0.52395207, 0.3948262, 0, 0, 0)
 light_color = Color(1, 0.93, 0.81, 1)
 light_energy = 0.49
 shadow_enabled = true
 shadow_bias = 0.044
 shadow_normal_bias = 0.75
-directional_shadow_max_distance = 74.0
 directional_shadow_blend_splits = true
+directional_shadow_max_distance = 74.0
 
-[node name="Valley" type="Node3D" parent="."]
+[node name="Valley" type="Node3D" parent="." unique_id=1864412674]
 script = ExtResource("2_valley")
 
-[node name="FactoryGrid" parent="." instance=ExtResource("4_mill")]
+[node name="FactoryGrid" parent="." unique_id=1198822929 instance=ExtResource("4_mill")]
 
-[node name="Fields" type="Node3D" parent="."]
+[node name="Fields" type="Node3D" parent="." unique_id=2116225386]
 script = ExtResource("3_fields")
 
-[node name="View" type="Camera3D" parent="."]
+[node name="View" type="Camera3D" parent="." unique_id=1186143025]
 projection = 1
-size = 18.5
 current = true
+size = 18.5
 far = 160.0
 
-[node name="Player" type="CharacterBody3D" parent="."]
-position = Vector3(0, 0.12, 3.28)
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1354775117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 3.28)
 floor_snap_length = 0.3
 
-[node name="Collider" type="CollisionShape3D" parent="Player"]
-position = Vector3(0, 0.88, 0)
+[node name="Collider" type="CollisionShape3D" parent="Player" unique_id=7835647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0)
 shape = SubResource("Body")
 
-[node name="Eyes" type="Camera3D" parent="Player"]
-position = Vector3(0, 1.57, 0)
-rotation_degrees = Vector3(-21, 0, 0)
-near = 0.05
+[node name="Eyes" type="Camera3D" parent="Player" unique_id=1367437008]
+transform = Transform3D(1, 0, 0, 0, 0.9335804, 0.35836795, 0, -0.35836795, 0.9335804, 0, 1.57, 0)
 fov = 77.0
 
-[node name="Overlay" type="CanvasLayer" parent="."]
+[node name="Overlay" type="CanvasLayer" parent="." unique_id=1792031365]

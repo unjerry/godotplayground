@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://btupn0um2eqmo"]
+
+[ext_resource type="ArrayMesh" uid="uid://27dbj8m01rx2" path="res://farm/soils/soil_0.tres" id="1_owgk1"]
+[ext_resource type="ArrayMesh" uid="uid://o367rdbfsuv" path="res://farm/soils/soil_1.tres" id="2_qhovp"]
+[ext_resource type="ArrayMesh" uid="uid://bjovyrai4ac7w" path="res://farm/soils/soil_2.tres" id="3_2ou67"]
+[ext_resource type="ArrayMesh" uid="uid://bldhko7xaw7he" path="res://farm/soils/soil_3.tres" id="4_k1qtq"]
+[ext_resource type="ArrayMesh" uid="uid://cxhpwimmyan4u" path="res://farm/soils/soil_4.tres" id="5_a3q3j"]
+
+[node name="Node3D" type="Node3D" unique_id=750939607]
+
+[node name="DrySoil" type="MeshInstance3D" parent="." unique_id=1799685074]
+visible = false
+mesh = ExtResource("1_owgk1")
+
+[node name="WateredSoil" type="MeshInstance3D" parent="." unique_id=352677809]
+visible = false
+mesh = ExtResource("2_qhovp")
+
+[node name="FloodSoil" type="MeshInstance3D" parent="." unique_id=985122435]
+visible = false
+mesh = ExtResource("3_2ou67")
+
+[node name="GrassTile" type="MeshInstance3D" parent="." unique_id=1392286068]
+visible = false
+mesh = ExtResource("4_k1qtq")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="." unique_id=1187926689]
+mesh = ExtResource("5_a3q3j")
