@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://cubed_sphere/sector.tscn" id="1_sector"]
+
+[node name="CubedSphere" instance=ExtResource("1_sector")]
+full_sphere = true

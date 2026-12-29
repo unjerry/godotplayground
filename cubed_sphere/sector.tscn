@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://cubed_sphere/sector.gd" id="1_sector"]
+[ext_resource type="Script" path="res://cubed_sphere/layer.gd" id="2_layer"]
+[ext_resource type="Shader" path="res://cubed_sphere/terrain.gdshader" id="3_terrain"]
+
+[sub_resource type="ShaderMaterial" id="Terrain"]
+resource_local_to_scene = true
+shader = ExtResource("3_terrain")
+
+[node name="Sector" type="Node3D"]
+script = ExtResource("1_sector")
+terrain_material = SubResource("Terrain")
+
+[node name="Core" type="MeshInstance3D" parent="."]
+script = ExtResource("2_layer")
+
+[node name="Layers" type="Node3D" parent="."]
