@@ -1,0 +1,108 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://flora_lab/lab.gd" id="1_lab"]
+[ext_resource type="Script" path="res://flora_lab/rules.gd" id="2_rules"]
+[ext_resource type="Script" path="res://flora_lab/board.gd" id="3_board"]
+
+[sub_resource type="Resource" id="Rules"]
+resource_local_to_scene = true
+script = ExtResource("2_rules")
+
+[node name="FloraLab" type="ColorRect"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.031, 0.083, 0.107, 1)
+script = ExtResource("1_lab")
+rules = SubResource("Rules")
+
+[node name="Desk" type="Control" parent="."]
+offset_right = 1200.0
+offset_bottom = 744.0
+script = ExtResource("3_board")
+
+[node name="Restore" type="Button" parent="Desk"]
+offset_left = 1020.0
+offset_top = 23.0
+offset_right = 1168.0
+offset_bottom = 63.0
+text = "恢复初始亲本"
+
+[node name="Fold" type="Button" parent="Desk"]
+offset_left = 52.0
+offset_top = 512.0
+offset_right = 112.0
+offset_bottom = 549.0
+text = "折叠"
+
+[node name="Lift" type="Button" parent="Desk"]
+offset_left = 119.0
+offset_top = 512.0
+offset_right = 179.0
+offset_bottom = 549.0
+text = "浮力"
+
+[node name="Stability" type="Button" parent="Desk"]
+offset_left = 186.0
+offset_top = 512.0
+offset_right = 246.0
+offset_bottom = 549.0
+text = "稳定"
+
+[node name="Resonance" type="Button" parent="Desk"]
+offset_left = 253.0
+offset_top = 512.0
+offset_right = 313.0
+offset_bottom = 549.0
+text = "共鸣"
+
+[node name="KeepA" type="Button" parent="Desk"]
+offset_left = 368.0
+offset_top = 568.0
+offset_right = 461.0
+offset_bottom = 612.0
+text = "留作 A"
+
+[node name="KeepB" type="Button" parent="Desk"]
+offset_left = 469.0
+offset_top = 568.0
+offset_right = 562.0
+offset_bottom = 612.0
+text = "留作 B"
+
+[node name="Action" type="Button" parent="Desk"]
+offset_left = 572.0
+offset_top = 568.0
+offset_right = 732.0
+offset_bottom = 612.0
+text = "采收晶果"
+
+[node name="Bag" type="Button" parent="Desk"]
+offset_left = 1064.0
+offset_top = 159.0
+offset_right = 1147.0
+offset_bottom = 201.0
+text = "制造"
+
+[node name="Coater" type="Button" parent="Desk"]
+offset_left = 1064.0
+offset_top = 249.0
+offset_right = 1147.0
+offset_bottom = 291.0
+text = "制造"
+
+[node name="Instrument" type="Button" parent="Desk"]
+offset_left = 1064.0
+offset_top = 339.0
+offset_right = 1147.0
+offset_bottom = 381.0
+text = "制造"
+
+[node name="Trial" type="Button" parent="Desk"]
+offset_left = 1029.0
+offset_top = 565.0
+offset_right = 1147.0
+offset_bottom = 611.0
+text = "试装矿箱"
