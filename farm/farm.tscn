@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://farm/farm.gd" id="1_game"]
+[ext_resource type="Script" path="res://farm/valley.gd" id="2_valley"]
+[ext_resource type="Script" path="res://farm/field.gd" id="3_fields"]
+[ext_resource type="PackedScene" path="res://farm/line.tscn" id="4_mill"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyColor"]
+sky_top_color = Color(0.27, 0.66, 0.89, 1)
+sky_horizon_color = Color(0.92, 0.94, 0.84, 1)
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyColor")
+
+[sub_resource type="Environment" id="Sunny"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.87, 0.92, 1, 1)
+ambient_light_energy = 0.39
+reflected_light_source = 1
+tonemap_mode = 0
+fog_enabled = true
+fog_light_color = Color(0.63, 0.83, 0.9, 1)
+fog_density = 0.0007
+
+[sub_resource type="CapsuleShape3D" id="Body"]
+radius = 0.28
+height = 1.76
+
+[node name="WindmillValley" type="Node3D"]
+script = ExtResource("1_game")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Sunny")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-53, -49, 0)
+light_color = Color(1, 0.93, 0.81, 1)
+light_energy = 0.49
+shadow_enabled = true
+shadow_bias = 0.044
+shadow_normal_bias = 0.75
+directional_shadow_max_distance = 74.0
+directional_shadow_blend_splits = true
+
+[node name="Valley" type="Node3D" parent="."]
+script = ExtResource("2_valley")
+
+[node name="FactoryGrid" parent="." instance=ExtResource("4_mill")]
+
+[node name="Fields" type="Node3D" parent="."]
+script = ExtResource("3_fields")
+
+[node name="View" type="Camera3D" parent="."]
+projection = 1
+size = 18.5
+current = true
+far = 160.0
+
+[node name="Player" type="CharacterBody3D" parent="."]
+position = Vector3(0, 0.12, 3.28)
+floor_snap_length = 0.3
+
+[node name="Collider" type="CollisionShape3D" parent="Player"]
+position = Vector3(0, 0.88, 0)
+shape = SubResource("Body")
+
+[node name="Eyes" type="Camera3D" parent="Player"]
+position = Vector3(0, 1.57, 0)
+rotation_degrees = Vector3(-21, 0, 0)
+near = 0.05
+fov = 77.0
+
+[node name="Overlay" type="CanvasLayer" parent="."]

@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="MeshLibrary" path="res://farm/works.tres" id="1_t0ouy"]
+
+[node name="FactoryGrid" type="GridMap" unique_id=64607729]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, -3.25, 0.16, -5.47)
+mesh_library = ExtResource("1_t0ouy")
+cell_size = Vector3(1, 1, 1)
+cell_center_x = false
+cell_center_y = false
+cell_center_z = false
+data = {
+"cells": PackedInt32Array(0, 0, 1, 1, 0, 0, 2, 0, 0, 3, 0, 0, 4, 0, 2, 5, 0, 0, 6, 0, 0, 7, 0, 0, 8, 0, 3, 3, 65535, 2, 4, 65535, 3, 5, 65535, 2, 0, 65535, 4, 1, 65535, 4, 7, 65535, 4, 8, 65535, 4)
+}
