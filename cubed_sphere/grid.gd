@@ -21,18 +21,32 @@ const STEPS := [Vector4i(0, 0, -1, 0), Vector4i(0, 1, 0, 0),
 var core_radius: float
 var pitch: float
 var face_count: int
+var band_width: float
+var layers_per_band: int
 
-func _init(radius: float, size: float, full: bool) -> void:
+func _init(radius: float, size: float, full: bool, width := 5.0, count := 3) -> void:
 	core_radius = radius
 	pitch = size
 	face_count = 6 if full else 1
+	band_width = width
+	layers_per_band = count
 
+func band_at(k: int) -> int:
+	@warning_ignore("integer_division")
+	return maxi(0, k) / layers_per_band
+
+func band_start(k: int) -> float:
+	return core_radius + band_at(k) * band_width
+
+# 同一区间中的所有径向边界成等比数列。直接从下标计算，避免逐层累积误差。
 func radius_at(k: int) -> float:
-	return core_radius + k * pitch
+	var a := band_start(k)
+	var step := maxi(0, k) % layers_per_band
+	return a * pow((a + band_width) / a, float(step) / layers_per_band)
 
-# 一个分区占 2π/3 球面度。按内边界平均面积定格数，已有层不随外层扩建而改变。
+# 一个分区占 2π/3 球面度。只在区间起点更新格数，区间内部各层按比例放大。
 func resolution(k: int) -> int:
-	return maxi(1, roundi(sqrt(TAU / 3.0) * radius_at(maxi(0, k)) / pitch))
+	return maxi(1, roundi(sqrt(TAU / 3.0) * band_start(k) / pitch))
 
 func valid(cell: Vector4i) -> bool:
 	if cell.x < 0 or cell.x >= face_count or cell.w < -1:
@@ -61,6 +75,18 @@ func surface_transform(cell: Vector4i) -> Transform3D:
 func _cell_at(face: int, uv: Vector2, k: int) -> Vector4i:
 	var n := resolution(k)
 	return Vector4i(face, clampi(floori(uv.x * n), 0, n - 1), clampi(floori(uv.y * n), 0, n - 1), k)
+
+## 按星球局部方向找出所属分区及该层地块。
+func cell_in_direction(dir: Vector3, k: int) -> Vector4i:
+	if dir.is_zero_approx() or k < -1:
+		return INVALID
+	var face := 0
+	for f in 6:
+		if dir.dot(FRAMES[f].z) > dir.dot(FRAMES[face].z):
+			face = f
+	if face >= face_count:
+		return INVALID
+	return _cell_at(face, uv_at(face, dir), k)
 
 ## 错层时按真实命中点决定目标，脚本未指定命中点时使用面心。
 func neighbor(cell: Vector4i, side: int, point := Vector3.ZERO) -> Vector4i:
@@ -96,6 +122,8 @@ func neighbor(cell: Vector4i, side: int, point := Vector3.ZERO) -> Vector4i:
 func cuts(index: int, k: int, outer: bool) -> PackedFloat64Array:
 	var n := resolution(k)
 	var m := resolution(k + (1 if outer else -1))
+	if n == m:
+		return PackedFloat64Array([float(index) / n, float(index + 1) / n])
 	var values := PackedFloat64Array([float(index) / n])
 	var j := floori(float(index * m) / n) + 1
 	while j * n < (index + 1) * m:

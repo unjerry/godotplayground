@@ -24,11 +24,23 @@ func _check(ok: bool, label: String) -> void:
 
 func _grid() -> void:
 	var g := Grid.new(20.0, 1.8, true)
+	for count in [2, 3, 5, 8]:
+		var layout := Grid.new(10.0, 1.8, true, 5.0, count)
+		for b in 8:
+			var first: int = b * count
+			var start := 10.0 + b * 5.0
+			var ratio := pow((start + 5.0) / start, 1.0 / count)
+			_check(is_equal_approx(layout.radius_at(first), start), "Band start")
+			for j in count:
+				var k: int = first + j
+				_check(layout.resolution(k) == layout.resolution(first), "Constant angular grid")
+				_check(is_equal_approx(layout.radius_at(k + 1) / layout.radius_at(k), ratio), "Similar layers")
+		_check(is_equal_approx(layout.radius_at(8 * count), 50.0), "Independent outer radius")
+	_check(g.resolution(0) == 16 and g.resolution(3) == 20 and g.resolution(6) == 24, "Grid changes at bands")
 	for k in [0, 1, 2, 4, 10, 30]:
 		var n := g.resolution(k)
-		var width := sqrt(TAU / 3.0) * g.radius_at(k) / n
+		var width := sqrt(TAU / 3.0) * g.band_start(k) / n
 		_check(absf(width - g.pitch) < 0.06, "Stable mean size")
-		_check(is_equal_approx(g.radius_at(k + 1) - g.radius_at(k), g.pitch), "Constant thickness")
 		for f in 6:
 			for t in n:
 				var border := [Vector4i(f, t, 0, k), Vector4i(f, n - 1, t, k),
@@ -44,6 +56,7 @@ func _grid() -> void:
 							joined = edge == g.edge(cell, side, true)
 					_check(other.x != f and joined, "Reciprocal seam %s -> %s" % [cell, other])
 		var anchor := g.surface_transform(Vector4i(0, n - 1, 0, k))
+		_check(g.cell_in_direction(anchor.origin, k) == Vector4i(0, n - 1, 0, k), "Direction to spawn cell")
 		_check(anchor.basis.y.is_equal_approx(anchor.origin.normalized()) and
 				anchor.basis.get_scale().is_equal_approx(Vector3.ONE) and
 				is_equal_approx(anchor.basis.determinant(), 1.0), "Unit building frame")
@@ -128,6 +141,7 @@ func _radial(s: Sector, face: int, uv: Vector2) -> Dictionary:
 
 func _edits() -> void:
 	var s: Sector = SECTOR.instantiate()
+	s.core_radius = 20.0
 	s.initial_layers = 0
 	s.position = Vector3(3, -9, 15)
 	s.rotation = Vector3(0.17, 0.76, 0.12)
@@ -144,15 +158,22 @@ func _edits() -> void:
 	_check(log == [[base, Block.AIR, Block.STONE]], "Signal only on a real edit")
 	var layer: Layer = s.get_node("Layers").get_child(0)
 	var base_mesh := layer.mesh
-	# 16 × 16 的同一地块，外层 18 × 18 的四个不同目标。
+	var second := Vector4i(0, 4, 4, 1)
+	var first_hit := _radial(s, 0, uv)
+	_check(first_hit.adjacent == second and s.place(first_hit), "Aligned within band")
+	_check(s.dig(second) == Block.GRASS, "Mine back within band")
+	# 区间交界同一块 16 × 16 的顶面可搭到外侧 20 × 20 的四个不同目标。
+	var boundary := Vector4i(0, 5, 5, 2)
+	s.set_block(boundary, Block.STONE)
 	for i in 2:
 		for j in 2:
-			var spot := (Vector2(4.15, 4.15) + Vector2(i, j) * 0.70) / 16.0
+			var spot := (Vector2(5.15, 5.15) + Vector2(i, j) * 0.70) / 16.0
 			var hit := _radial(s, 0, spot)
-			var target := Vector4i(0, 4 + i, 4 + j, 1)
-			_check(hit.cell == base and hit.side == Grid.OUT and hit.adjacent == target, "Point-dependent target")
+			var target := Vector4i(0, 6 + i, 6 + j, 3)
+			_check(hit.cell == boundary and hit.side == Grid.OUT and hit.adjacent == target, "Point-dependent target")
 			_check(s.place(hit, Block.COPPER) and _radial(s, 0, spot).cell == target, "Build across layers")
-			_check(s.dig(target) == Block.COPPER and _radial(s, 0, spot).cell == base, "Mine back")
+			_check(s.dig(target) == Block.COPPER and _radial(s, 0, spot).cell == boundary, "Mine back")
+	s.dig(boundary)
 	_check(layer.mesh == base_mesh and s.layer_count() == 1, "Only changed layer regenerated")
 	var neighbor := s.grid.neighbor(base, 1)
 	s.set_block(neighbor, Block.GRASS)
@@ -191,6 +212,7 @@ func _click(scene, pos: Vector2, button: MouseButton) -> void:
 
 func _preview() -> void:
 	var scene = PREVIEW.instantiate()
+	scene.get_node("Sector").initial_layers = 5
 	root.add_child(scene)
 	await process_frame
 	var sector: Sector = scene.model

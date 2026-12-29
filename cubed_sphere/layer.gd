@@ -6,6 +6,7 @@ const Grid = preload("grid.gd")
 
 var _grid: Grid
 var _tree: TriangleMesh
+var _collider: CollisionShape3D
 var _owners: Array[Vector4i] = []
 var _sides := PackedByteArray()
 var _vertices := PackedVector3Array()
@@ -132,6 +133,23 @@ func _begin(grid: Grid) -> void:
 	_owners.clear()
 	_sides.clear()
 	_tree = null
+
+## 挖建后同步替换这一片的物理表面。运行时生成，编辑器里不保存碰撞数据。
+func sync_collision(enabled: bool) -> void:
+	if Engine.is_editor_hint():
+		return
+	if not enabled:
+		if _collider:
+			_collider.get_parent().free()
+			_collider = null
+		return
+	if not _collider:
+		var body := StaticBody3D.new()
+		body.name = "Ground"
+		_collider = CollisionShape3D.new()
+		body.add_child(_collider)
+		add_child(body)
+	_collider.shape = mesh.create_trimesh_shape()
 
 func hit(origin: Vector3, direction: Vector3) -> Dictionary:
 	if not mesh or not is_visible_in_tree() or mesh.get_aabb().intersects_ray(origin, direction) == null:

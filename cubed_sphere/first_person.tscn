@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://cubed_sphere/preview.tscn" id="1_preview"]
+
+[node name="FirstPerson" instance=ExtResource("1_preview")]
+start_on_surface = true
+
+[node name="Sector" parent="." index="4"]
+full_sphere = true

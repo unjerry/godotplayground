@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://cubed_sphere/walker.gd" id="1_walker"]
+
+[sub_resource type="CapsuleShape3D" id="Body"]
+resource_local_to_scene = true
+radius = 0.34
+height = 1.8
+
+[node name="Walker" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 1
+floor_snap_length = 0.18
+floor_constant_speed = true
+safe_margin = 0.002
+script = ExtResource("1_walker")
+
+[node name="Capsule" type="CollisionShape3D" parent="."]
+shape = SubResource("Body")
+disabled = true
+
+[node name="Eyes" type="Camera3D" parent="."]
+position = Vector3(0, 0.72, 0)
+near = 0.035
