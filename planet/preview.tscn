@@ -1,0 +1,101 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://planet/preview.gd" id="1_preview"]
+[ext_resource type="PackedScene" path="res://planet/planet.tscn" id="2_planet"]
+[ext_resource type="Shader" path="res://planet/sky.gdshader" id="3_sky"]
+
+[sub_resource type="Environment" id="Space"]
+background_mode = 3
+background_canvas_max_layer = -1
+ambient_light_source = 2
+ambient_light_color = Color(0.79, 0.86, 1, 1)
+ambient_light_energy = 0.59
+reflected_light_source = 1
+
+[sub_resource type="ShaderMaterial" id="Sky"]
+shader = ExtResource("3_sky")
+
+[sub_resource type="StandardMaterial3D" id="Cursor"]
+shading_mode = 0
+cull_mode = 2
+albedo_color = Color(1, 0.95, 0.55, 1)
+
+[node name="PlanetPreview" type="Node3D"]
+script = ExtResource("1_preview")
+
+[node name="Backdrop" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Space" type="ColorRect" parent="Backdrop"]
+material = SubResource("Sky")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Space")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-42, -26, 0)
+light_color = Color(1, 0.955, 0.82, 1)
+light_energy = 0.93
+shadow_enabled = true
+directional_shadow_max_distance = 120.0
+shadow_bias = 0.04
+shadow_normal_bias = 0.65
+
+[node name="Rim" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(15, 137, 0)
+light_color = Color(0.50, 0.81, 1, 1)
+light_energy = 0.56
+
+[node name="Planet" parent="." instance=ExtResource("2_planet")]
+terraces = true
+
+[node name="Cursor" type="MeshInstance3D" parent="Planet"]
+visible = false
+cast_shadow = 0
+material_override = SubResource("Cursor")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(12, 14, 36)
+rotation_degrees = Vector3(-20, 18, 0)
+projection = 1
+size = 25.5
+current = true
+
+[node name="Guide" type="CanvasLayer" parent="."]
+
+[node name="Status" type="Label" parent="Guide"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 18.0
+offset_bottom = 48.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.88, 0.97, 0.94, 1)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Controls" type="Label" parent="Guide"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -57.0
+offset_right = -10.0
+offset_bottom = -13.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.75, 0.82, 0.91, 1)
+theme_override_font_sizes/font_size = 15
+text = "左键搭建     右键挖掘     拖动旋转     滚轮缩放     1–4 换材料     按住 C 看星核     0 清空外壳     R 重置"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2

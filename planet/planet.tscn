@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://planet/planet.gd" id="1_planet"]
+[ext_resource type="Script" path="res://planet/piece.gd" id="2_piece"]
+[ext_resource type="Shader" path="res://planet/terrain.gdshader" id="3_surface"]
+
+[sub_resource type="ShaderMaterial" id="Terrain"]
+resource_local_to_scene = true
+shader = ExtResource("3_surface")
+shader_parameter/grass = Color(0.48, 0.77, 0.38, 1)
+shader_parameter/earth = Color(0.69, 0.39, 0.21, 1)
+shader_parameter/stone = Color(0.35, 0.42, 0.53, 1)
+shader_parameter/copper = Color(1, 0.6, 0.23, 1)
+shader_parameter/core = Color(0.1, 0.25, 0.32, 1)
+shader_parameter/seam_light = Color(0.35, 0.94, 0.93, 1)
+shader_parameter/grid_width = 0.013
+
+[node name="Planet" type="Node3D"]
+script = ExtResource("1_planet")
+terrain_material = SubResource("Terrain")
+
+[node name="Core" type="MeshInstance3D" parent="."]
+script = ExtResource("2_piece")
+
+[node name="Shell" type="Node3D" parent="."]
+
+[node name="XpYp" type="MeshInstance3D" parent="Shell"]
+script = ExtResource("2_piece")
+
+[node name="XpYn" type="MeshInstance3D" parent="Shell"]
+script = ExtResource("2_piece")
+
+[node name="XnYp" type="MeshInstance3D" parent="Shell"]
+script = ExtResource("2_piece")
+
+[node name="XnYn" type="MeshInstance3D" parent="Shell"]
+script = ExtResource("2_piece")
+
+[node name="XpZp" type="MeshInstance3D" parent="Shell"]
+script = ExtResource("2_piece")
+
+[node name="XpZn" type="MeshInstance3D" parent="Shell"]
+script = ExtResource("2_piece")
+
+[node name="XnZp" type="MeshInstance3D" parent="Shell"]
+script = ExtResource("2_piece")
+
+[node name="XnZn" type="MeshInstance3D" parent="Shell"]
+script = ExtResource("2_piece")
+
+[node name="YpZp" type="MeshInstance3D" parent="Shell"]
+script = ExtResource("2_piece")
+
+[node name="YpZn" type="MeshInstance3D" parent="Shell"]
+script = ExtResource("2_piece")
+
+[node name="YnZp" type="MeshInstance3D" parent="Shell"]
+script = ExtResource("2_piece")
+
+[node name="YnZn" type="MeshInstance3D" parent="Shell"]
+script = ExtResource("2_piece")
