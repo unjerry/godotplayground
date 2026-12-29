@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cwuc1vgych64w"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_37voa"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_37voa"]
+
+[node name="Node3D" type="Node3D" unique_id=888911216]
+
+[node name="ShapeCast3D" type="ShapeCast3D" parent="." unique_id=390525806]
+shape = SubResource("BoxShape3D_37voa")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=238853758]
+transform = Transform3D(0.20791084, 0.0085358415, 0.97811055, 0, 0.999962, -0.008726535, -0.9781478, 0.0018143412, 0.20790292, 6.1447077, 0.21936882, 1.1648101)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=517994278]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=961759527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.62077415, 0)
+shape = SubResource("SphereShape3D_37voa")
