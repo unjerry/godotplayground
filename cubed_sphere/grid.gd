@@ -15,8 +15,10 @@ const FRAMES := [
 	Basis(Vector3.RIGHT, Vector3.FORWARD, Vector3.UP),
 	Basis(Vector3.RIGHT, Vector3.BACK, Vector3.DOWN),
 ]
-const STEPS := [Vector4i(0, 0, -1, 0), Vector4i(0, 1, 0, 0),
-		Vector4i(0, 0, 1, 0), Vector4i(0, -1, 0, 0)]
+const STEPS := [Vector4i(0, 0, -1, 0),
+				Vector4i(0, 1, 0, 0),
+ 				Vector4i(0, 0, 1, 0),
+ 				Vector4i(0, -1, 0, 0)]
 
 var core_radius: float
 var pitch: float
