@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://btjweba40yovv"]
+
+[ext_resource type="PackedScene" path="res://cubed_sphere/preview.tscn" id="1_64o0q"]
+[ext_resource type="Shader" uid="uid://vnoe0av7epn0" path="res://cubed_sphere/space.gdshader" id="2_vkoyw"]
+[ext_resource type="Shader" uid="uid://btcw4n6hg5fut" path="res://cubed_sphere/terrain.gdshader" id="3_52gf4"]
+[ext_resource type="Script" uid="uid://6c8es0n7n5u6" path="res://cubed_sphere/planet_farm.gd" id="4_vkoyw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dt0ot"]
+resource_local_to_scene = true
+shader = ExtResource("2_vkoyw")
+shader_parameter/on_surface = false
+shader_parameter/view_axes = Basis(1, 0, 0, 0, 1, 0, 0, 0, 1)
+shader_parameter/view_scale = 0.767
+shader_parameter/radial_up = Vector3(0, 1, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vqr4d"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("3_52gf4")
+shader_parameter/grass = Color(0.52, 0.77, 0.38, 1)
+shader_parameter/soil = Color(0.73, 0.41, 0.23, 1)
+shader_parameter/slate = Color(0.35, 0.46, 0.6, 1)
+shader_parameter/copper = Color(1, 0.58, 0.22, 1)
+shader_parameter/core = Color(0.07, 0.26, 0.33, 1)
+shader_parameter/grid_width = 0.012
+
+[node name="FirstPerson" unique_id=575320897 instance=ExtResource("1_64o0q")]
+start_on_surface = true
+
+[node name="Space" parent="Backdrop" index="0"]
+material = SubResource("ShaderMaterial_dt0ot")
+
+[node name="Sun" parent="." index="2"]
+transform = Transform3D(0.7771459, -0.37873444, 0.50259763, 0, 0.79863554, 0.601815, -0.6293204, -0.46769807, 0.6206564, 0, 0, 0)
+
+[node name="Rim" parent="." index="3"]
+transform = Transform3D(0.10452842, 0.29077005, -0.9510661, 0, 0.9563048, 0.2923717, 0.9945219, -0.030561151, 0.09996103, 0, 0, 0)
+
+[node name="Sector" parent="." index="4"]
+full_sphere = true
+terrain_material = SubResource("ShaderMaterial_vqr4d")
+
+[node name="Camera3D" parent="." index="6"]
+transform = Transform3D(0.38107038, -0.5447391, 0.7470239, 0, 0.8079899, 0.5891963, -0.92454606, -0.22452526, 0.30790102, 149.42, 117.83, 91.55)
+
+[node name="Walker" parent="." index="7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.175, 53.87, -1.175)
+
+[node name="Node" type="Node" parent="." index="9" unique_id=1993931805]
+script = ExtResource("4_vkoyw")
