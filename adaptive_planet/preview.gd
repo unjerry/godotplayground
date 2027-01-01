@@ -46,9 +46,12 @@ var _elapsed := 0.0
 var _landed := false
 var _captured := false
 
+func _create_world() -> World:
+	return World.new(grid, terrain_seed, relief)
+
 func _ready() -> void:
 	grid = Layout.new(core_radius, cell_size, total_layers, surface_layers, tolerance)
-	world = World.new(grid, terrain_seed, relief)
+	world = _create_world()
 	terrain.setup(world)
 	section.grid = grid
 	env.fog_depth_begin = 0.55 * grid.pitch * terrain.view_cells
@@ -178,15 +181,21 @@ func _physics_process(delta: float) -> void:
 		return
 	var origin := to_local(eyes.global_position)
 	var ray := global_basis.inverse() * (-eyes.global_basis.z)
-	_aim = terrain.pick(origin, ray, pilot.reach)
+	_aim = _pick(origin, ray)
 	if _click != MOUSE_BUTTON_NONE and not _aim.is_empty():
-		var adjacent: Vector4i = _aim.adjacent
-		if _click == MOUSE_BUTTON_RIGHT:
-			terrain.change(_aim.cell, World.Block.AIR)
-		elif grid.valid(adjacent) and adjacent.w >= 0 and world.block_at(adjacent) == World.Block.AIR and not pilot.overlaps(grid, adjacent):
-			terrain.change(adjacent, _material)
+		_use_target(_aim, _click)
 	_click = MOUSE_BUTTON_NONE
 	$HUD/Reticle.modulate = Color("ffe6a1") if not _aim.is_empty() else Color.WHITE
+
+func _pick(origin: Vector3, ray: Vector3) -> Dictionary:
+	return terrain.pick(origin, ray, pilot.reach)
+
+func _use_target(hit: Dictionary, button: MouseButton) -> void:
+	var adjacent: Vector4i = hit.adjacent
+	if button == MOUSE_BUTTON_RIGHT:
+		terrain.change(hit.cell, World.Block.AIR)
+	elif grid.valid(adjacent) and adjacent.w >= 0 and world.block_at(adjacent) == World.Block.AIR and not pilot.overlaps(grid, adjacent):
+		terrain.change(adjacent, _material)
 
 func _key(code: Key) -> void:
 	match code:

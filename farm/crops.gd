@@ -10,6 +10,18 @@ const MINT = Color("31cbb2")
 const YELLOW = Color("ffaf3b")
 
 var cache := {}
+var _fruit_scale: float
+var _hue_shift: float
+
+## Optional variant for a group of plants. The flat farm and mesh baker use the originals.
+func _init(fruit_scale := 1.0, hue_shift := 0.0) -> void:
+	_fruit_scale = fruit_scale
+	_hue_shift = hue_shift
+
+func _tint(base: Color) -> Color:
+	if _hue_shift == 0.0:
+		return base
+	return Color.from_hsv(fposmod(base.h + _hue_shift, 1.0), base.s, base.v)
 
 func get_model(kind: int, stage: int) -> Mesh:
 	var key := kind * 10 + stage
@@ -44,8 +56,8 @@ func _potatoes(g: Geo, stage: int) -> void:
 		if stage == 3:
 			for j in 2:
 				var pos := root + Vector3(j * 0.27 - 0.16, 0.085, 0.19 + sin(i) * 0.06)
-				g.lump(pos, Vector3(0.17, 0.125, 0.145), Color("ecad59") if j else Color("f6c477"), 7, i)
-				g.lump(pos + Vector3(0.06, 0.112, 0.02), Vector3.ONE * 0.023, WOOD, 4)
+				g.lump(pos, Vector3(0.17, 0.125, 0.145) * _fruit_scale, _tint(Color("ecad59") if j else Color("f6c477")), 7, i)
+				g.lump(pos + Vector3(0.06, 0.112, 0.02) * _fruit_scale, Vector3.ONE * 0.023, WOOD, 4)
 
 func _tomatoes(g: Geo, stage: int) -> void:
 	var h := 0.19 + stage * 0.29
@@ -64,8 +76,8 @@ func _tomatoes(g: Geo, stage: int) -> void:
 			g.leaf(branch, branch + dir * minf(0.37, h), minf(0.115, h * 0.26), GREEN[(i+j) % 4], 0.075)
 			if j % 3 == 2 and stage >= 2:
 				var fruit := branch + dir * 0.225
-				var r := 0.132 if stage == 3 else 0.081
-				g.lump(fruit, Vector3(r, r, r), Color("fa3826") if stage == 3 else Color("ed9726"), 7)
+				var r := (0.132 if stage == 3 else 0.081) * _fruit_scale
+				g.lump(fruit, Vector3(r, r, r), _tint(Color("fa3826") if stage == 3 else Color("ed9726")), 7)
 				g.lump(fruit + Vector3.UP * r, Vector3(r, r * 0.3, r) * 0.56, GREEN[0], 5)
 
 func _grain(g: Geo, stage: int, rice: bool) -> void:
@@ -88,13 +100,15 @@ func _grain(g: Geo, stage: int, rice: bool) -> void:
 			var gold := Color("ffe585") if rice else Color("ffce46")
 			if stage == 2:
 				gold = Color("bed657")
+			else:
+				gold = _tint(gold)
 			if rice:
 				var bend := tip + dir * 0.104 + Vector3.UP * 0.095
 				g.rod(tip, bend, 0.014, stem, 0.01, 3)
-				g.rod(bend, bend + dir * 0.095 - Vector3.UP * 0.155, 0.045, gold, 0.02, 5)
+				g.rod(bend, bend + dir * 0.095 - Vector3.UP * 0.155, 0.045 * _fruit_scale, gold, 0.02 * _fruit_scale, 5)
 			else:
 				var end := tip + dir * 0.048 + Vector3.UP * 0.245
-				g.rod(tip, end, 0.075, gold, 0.026, 5)
+				g.rod(tip, end, 0.075 * _fruit_scale, gold, 0.026 * _fruit_scale, 5)
 				g.rod(end, end + Vector3.UP * 0.11, 0.015, Color("fff5a0"), 0.0, 3)
 
 func _sprinkler(g: Geo) -> void:

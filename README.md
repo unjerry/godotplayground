@@ -1,5 +1,7 @@
 # godot47playground · 风车谷
 
+**星球农场「芽屿」** 已接入 384 层星球。打开 [planet_farm/play.tscn](planet_farm/play.tscn) 按 **F6**，落地后按 **B** 买种。参见[首单、移栽、杂交和存档测试](planet_farm/README.md)。按 **F5** 仍运行下面的平面农场。
+
 在 Godot 4.7 工程中按 **F5** 启动 `farm/farm.tscn`。新农场的运行依赖都放在 `farm/` 下，直接检出就能玩，不需要解压 `assets/`。旧的货架、药水和图书馆场景保留在原处，原先缺失的图书馆场景仍要单独补齐。
 
 ## 第一笔订单

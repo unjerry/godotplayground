@@ -1,6 +1,9 @@
 ## 局部地形缓存。每帧只提交少量小网格，不在打开编辑器时生成世界。
 extends Node3D
 
+signal tile_entered(key: Vector4i)
+signal tile_left(key: Vector4i)
+
 const World = preload("world.gd")
 const Patch = preload("patch.gd")
 const Layout = World.Layout
@@ -108,6 +111,7 @@ func _drop(key: Vector4i) -> void:
 		triangles -= patch.triangles
 		patch.free()
 	resident.erase(key)
+	tile_left.emit(key)
 
 func _bake(key: Vector4i) -> void:
 	var start := Time.get_ticks_usec()
@@ -122,7 +126,10 @@ func _bake(key: Vector4i) -> void:
 	if not patch.mesh:
 		patch.free()
 		patch = null
+	var first := not resident.has(key)
 	resident[key] = patch
+	if first:
+		tile_entered.emit(key)
 	peak_tile_us = maxi(peak_tile_us, Time.get_ticks_usec() - start)
 
 ## 玩家交互需要当场换碰撞体。仅更新本格和与它实际共面的格子所在的片。
